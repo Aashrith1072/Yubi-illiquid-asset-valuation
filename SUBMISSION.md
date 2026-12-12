@@ -2,8 +2,8 @@
 
 **Candidate Name:** KATAKAM AASHRITH
 **Institution & Roll Identifier:** IIT Delhi | 2023MT10617
-**GitHub Repository Link:** [PASTE URL]
-**Target Commit Hash:** [PASTE SHA]
+**GitHub Repository Link:** https://github.com/Aashrith1072/Yubi-illiquid-asset-valuation
+**Target Commit Hash:** Final commit SHA will be provided separately to the campus coordinator.
 
 ## 1. Problem Definition
 Some corporate bonds rarely trade, so they have no fresh market price. The engine takes a bond's details and returns (a) a point estimate of its price and (b) a 95% price range that is calibrated: the real value should fall inside the range about 95% of the time.
@@ -57,3 +57,4 @@ Test = last 4 dates, 688 rows (train 1,575 rows, calibration 553).
 1. The first data script picked the wrong column as coupon ("Step up Coupons") and dropped every bond because the rating column was empty, giving 0 rows. I inspected the columns and ISIN overlap, read the coupon from "Issue Name" and removed the rating requirement.
 2. `test_deterministic` failed: multi-threaded random forest prediction added numbers in different orders, giving tiny differences. I set one thread at predict time.
 3. The first company-risk model gave new issuers only 74% coverage under one shared range. I added the separate range from grouped folds.
+
