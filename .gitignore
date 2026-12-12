@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.vscode/
+.qodo/project_context.txt
+.venv/
+venv/
+.env
+
+/project_context.txt
