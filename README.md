@@ -8,6 +8,10 @@ For every bond it gives:
 
 It comes with a **website** (Streamlit) so anyone can try it without reading code.
 
+**Live website:** https://yubi-illiquid-asset-valuation-3waxgfcjye9axh8owug4e6.streamlit.app/
+
+It is hosted on Streamlit Community Cloud. If it shows that the app has gone to sleep, click the button to wake it up and wait about a minute. The website is an extra. The evaluation command is in section 1.
+
 ## 1. Quick start
 
 **One command (installs pinned libraries, runs the engine on the sample data, then runs all 14 tests):**
@@ -16,7 +20,9 @@ It comes with a **website** (Streamlit) so anyone can try it without reading cod
 
 This finishes well under 3 minutes.
 
-**Website:**
+**Website (live):** https://yubi-illiquid-asset-valuation-3waxgfcjye9axh8owug4e6.streamlit.app/
+
+**Website (local):**
 
     streamlit run app.py
 
@@ -166,10 +172,22 @@ The exact numbers on the website depend on the trained model. This example only 
     ├── tests/test_yubi.py     (14 invariant and edge-case tests)
     └── experiments/           (earlier model comparisons)
 
-## 11. Limits (honest notes)
+## 11. Deployment
+
+The website is deployed on Streamlit Community Cloud:
+
+**https://yubi-illiquid-asset-valuation-3waxgfcjye9axh8owug4e6.streamlit.app/**
+
+- Source: this GitHub repository, branch `main`, main file `app.py`.
+- Libraries come from `requirements.txt` (pinned versions).
+- The site trains the model when it starts (oldest 14 dates train, newest 3 dates calibrate), so the first load can take a short time.
+- The site is an extra. The evaluation uses the one command in section 1 and the 14 tests. The accuracy numbers in section 8 were measured locally (Python 3.12.4).
+
+## 12. Limits (honest notes)
 
 - Only 17 days of data.
 - Coverage is 92.2%, a little below the promised 95%.
 - Only 23 test rows come from new companies, so that result is not reliable.
 - No credit rating is used, because the NSE rating column is empty.
 - The data covers a short period, so the model may need re-training when the market changes.
+- The live website may sleep when nobody uses it. Click the wake-up button and wait about a minute.

@@ -22,7 +22,7 @@ Some corporate bonds rarely trade, so they have no fresh price. The engine takes
 - Time-based split, never random, to avoid future leakage.
 
 ## 3. User Interface Design
-A Streamlit website (`streamlit run app.py`) with two tabs.
+A Streamlit website with two tabs. Run it locally with `streamlit run app.py` or open the deployed site: https://yubi-illiquid-asset-valuation-3waxgfcjye9axh8owug4e6.streamlit.app/ (an optional extra).
 - **Price Estimator:** dropdowns for issuer and bond type, number inputs for coupon, years left and government rate. It shows low, fair and high prices, the expected yield, a known/new company message and a listing tip.
 - **About Data & Model:** data sources, bond type codes, simple term meanings with an example, selling guidance, model settings.
 
